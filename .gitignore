@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.vercel/
+.firebase/
+firebase-debug.log
+
+# Downloaded zips (third-party repos + coursework); kept locally, not committed.
+_source-material/

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Your account · Pit Stop</title>
+  <meta name="description" content="Sign in or create a Pit Stop account.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#eeefeb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/catalog.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/firebase-config.js" defer></script>
+  <script src="js/vendor/firebase-auth.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__bar">
+      <a class="logo" href="index.html" aria-label="Pit Stop home" translate="no">PIT STOP</a>
+      <form class="site-search" role="search" action="shop.html" method="get">
+        <label class="visually-hidden" for="site-search-q">Search Pit Stop</label>
+        <input class="site-search__input" id="site-search-q" name="q" type="search" placeholder="Search parts, e.g. XT60…" autocomplete="off" spellcheck="false" maxlength="80">
+        <button class="site-search__btn" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span class="visually-hidden">Search</span>
+        </button>
+      </form>
+      <a class="account-link" href="account.html">
+        <span class="account-link__hello" data-account-hello>Hello, sign in</span>
+        <span class="account-link__main">Account</span>
+      </a>
+      <a class="cart-link" href="cart.html" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.4-1.1L21 8H6.3"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>
+        Cart <span class="cart-link__count" data-cart-count>0</span>
+      </a>
+    </div>
+    <nav class="subnav" aria-label="Main">
+      <ul class="wrap">
+        <li><a href="shop.html">All parts</a></li>
+        <li><a href="shop.html?category=fasteners">Fasteners</a></li>
+        <li><a href="shop.html?category=connectors">Connectors &amp; wire</a></li>
+        <li><a href="shop.html?category=consumables">Consumables</a></li>
+        <li><a href="shop.html?category=filament">Filament</a></li>
+        <li><a href="shop.html?category=kits">Kits</a></li>
+        <li><a href="index.html#how">How ordering works</a></li>
+        <li><a href="index.html#help">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap account-page">
+      <h1 class="account-page__title">Your account</h1>
+      <div id="account-root">
+        <p class="small" role="status">Checking whether you're signed in…</p>
+      </div>
+      <noscript>
+        <p class="notice">Accounts need JavaScript. You can still order by emailing <a href="mailto:orders@example.com">orders@example.com</a>.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="logo" href="index.html" aria-label="Pit Stop home" translate="no">PIT STOP</a>
+          <p>The on-campus parts counter for project teams. An independent, student-run business.</p>
+        </div>
+        <nav aria-labelledby="footer-shop">
+          <h2 class="footer-heading" id="footer-shop">Shop</h2>
+          <ul>
+            <li><a href="shop.html">All parts</a></li>
+            <li><a href="shop.html?category=fasteners">Fasteners</a></li>
+            <li><a href="shop.html?category=connectors">Connectors &amp; wire</a></li>
+            <li><a href="shop.html?category=consumables">Consumables</a></li>
+            <li><a href="shop.html?category=filament">Filament</a></li>
+            <li><a href="shop.html?category=kits">Kits</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-help">
+          <h2 class="footer-heading" id="footer-help">Help</h2>
+          <ul>
+            <li><a href="index.html#how">How ordering works</a></li>
+            <li><a href="index.html#help">Questions</a></li>
+            <li><a href="mailto:orders@example.com?subject=Part%20request">Request a part</a></li>
+            <li><a href="mailto:orders@example.com">orders@example.com</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-legal">
+          <h2 class="footer-heading" id="footer-legal">Legal</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">© 2026 Pit Stop. Not affiliated with, sponsored by, or endorsed by the University of Michigan.</p>
+    </div>
+  </footer>
+</body>
+</html>
